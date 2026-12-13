@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Лінійний алгоритм. Черепашача графіка</title>
+<meta name="claude:search" content="Навчальний сайт з інформатики (Тема 19): лінійний алгоритм, графіка в Python, модуль Turtle. Має анімовану блок-схему, інтерактивну Черепашку з редактором команд, таблиці функцій, приклади коду та тест для перевірки знань. Схожий на онлайн-підручник або урок.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f8f5;--card:#fff;--tx:#1d2b26;--mut:#5a6b64;--ac:#1e9e6a;--ac2:#f29e2e;--bd:#d6e4dc;--code:#10231c;--codetx:#c9f2dc}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1815;--card:#17241f;--tx:#e6f1ec;--mut:#9bb0a6;--ac:#3ccf91;--ac2:#f5b04d;--bd:#28403a;--code:#0a120f;--codetx:#c9f2dc}}
+:root[data-theme="dark"]{--bg:#0f1815;--card:#17241f;--tx:#e6f1ec;--mut:#9bb0a6;--ac:#3ccf91;--ac2:#f5b04d;--bd:#28403a;--code:#0a120f;--codetx:#c9f2dc}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--bd);z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+nav a{white-space:nowrap;color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:20px;font-size:14px}
+nav a:hover{background:var(--bd);color:var(--tx)}
+header{padding:48px 20px 36px;text-align:center;background:linear-gradient(135deg,#0e6b4a,#1e9e6a 60%,#7fd6a8);color:#fff}
+header h1{margin:0 0 8px;font-size:clamp(26px,5vw,42px)}
+header p{margin:0 auto;max-width:640px;opacity:.95}
+.tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:20px;padding:2px 14px;margin-bottom:12px;font-size:14px}
+.turtle-hero{font-size:56px;display:inline-block;animation:walk 4s ease-in-out infinite}
+@keyframes walk{0%,100%{transform:translateX(-40px)}50%{transform:translateX(40px) rotate(8deg)}}
+main{max-width:860px;margin:0 auto;padding:20px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:24px;margin:22px 0}
+h2{margin:0 0 12px;color:var(--ac);font-size:26px}
+h3{margin:20px 0 8px}
+.def{border-left:5px solid var(--ac2);background:color-mix(in srgb,var(--ac2) 12%,transparent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.note{border-left:5px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent);padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+pre{background:var(--code);color:var(--codetx);padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:12px 0}
+code{font-family:ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--ac) 14%,transparent);padding:1px 5px;border-radius:5px;font-size:.9em}
+pre code{background:none;padding:0}
+.cm{color:#7fa592}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left}
+th{background:color-mix(in srgb,var(--ac) 16%,transparent)}
+button{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:9px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:var(--ac2);color:#222}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:center}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;min-width:180px}
+.fb{border:2px solid var(--ac);border-radius:8px;padding:6px 18px;min-width:170px;text-align:center;transition:.3s;background:var(--card)}
+.fb.s{border-radius:20px}
+.fb.on{background:var(--ac);color:#fff;transform:scale(1.07)}
+.ar{width:2px;height:18px;background:var(--ac);position:relative}
+.ar:after{content:"";position:absolute;bottom:-2px;left:-4px;border:5px solid transparent;border-top:7px solid var(--ac);border-bottom:0}
+svg{max-width:100%;height:auto}
+.draw{stroke-dasharray:600;stroke-dashoffset:600;animation:dr 4s linear infinite}
+@keyframes dr{0%{stroke-dashoffset:600}70%,100%{stroke-dashoffset:0}}
+.win{border:2px solid var(--bd);border-radius:8px;overflow:hidden;max-width:620px;margin:auto}
+.win .tb{background:var(--bd);padding:4px 10px;font-size:13px;display:flex;justify-content:space-between}
+.win .bd{height:130px;display:grid;place-items:center;font-weight:600;transition:.4s}
+canvas{display:block;width:100%;max-width:600px;background:#fff;border:2px solid var(--bd);border-radius:8px;margin:auto}
+textarea{width:100%;min-height:170px;background:var(--code);color:var(--codetx);border:0;border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Consolas,monospace}
+input,select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.q{margin:18px 0;padding-bottom:12px;border-bottom:1px dashed var(--bd)}
+.q label{display:block;padding:6px 10px;border-radius:8px;cursor:pointer;margin:3px 0}
+.q label:hover{background:var(--bd)}
+.ok{background:color-mix(in srgb,#2ecc71 25%,transparent)!important}
+.bad{background:color-mix(in srgb,#e74c3c 25%,transparent)!important}
+.fb2{font-size:14px;color:var(--mut);margin-top:4px}
+#res{font-size:20px;font-weight:700;margin-top:12px}
+footer{text-align:center;color:var(--mut);padding:20px;font-size:14px}
+</style>
+</head>
+<body>
+<nav><a href="#s1">Лінійний алгоритм</a><a href="#s2">Графіка в Python</a><a href="#s3">Вікно</a><a href="#s4">Черепашка</a><a href="#s5">Рух</a><a href="#s6">Пісочниця</a><a href="#s7">Тест</a></nav>
+<header><span class="tag">Тема 19 · Розділ 5 · Графічне програмування</span>
+<h1>Лінійний алгоритм. Черепашача графіка</h1>
+<p>Навчись писати програми, у яких команди виконуються одна за одною, і малювати за допомогою модуля Turtle.</p>
+<div class="turtle-hero">🐢</div></header>
+<main>
+
+<section id="s1"><h2>1. Лінійний алгоритм</h2>
+<div class="def"><b>Лінійний алгоритм</b> — це алгоритм, у якому всі дії виконуються послідовно одна за одною.</div>
+<p>Вивчаючи Scratch, ти вже створював лінійні алгоритми. У вигляді блок-схеми він виглядає так (натисни «Запустити», щоб побачити порядок виконання):</p>
+<div class="row">
+<div class="flow" id="flow"><div class="fb s">Початок</div><div class="ar"></div><div class="fb">Команда 1</div><div class="ar"></div><div class="fb">Команда 2</div><div class="ar"></div><div class="fb">...</div><div class="ar"></div><div class="fb s">Кінець</div></div>
+<svg viewBox="0 0 220 150" width="260" aria-label="Кіт малює прямокутник">
+<rect x="40" y="40" width="150" height="60" fill="none" stroke="var(--bd)" stroke-width="3"/>
+<path class="draw" d="M40 100 H190 V40 H40 Z" fill="none" stroke="#e53935" stroke-width="4"/>
+<text x="8" y="128" font-size="30">🐱</text><text x="62" y="30" font-size="12" fill="currentColor">100</text><text x="196" y="74" font-size="12" fill="currentColor">40</text></svg></div>
+<button onclick="runFlow()">▶ Запустити</button>
+<p>Приклад: рудий кіт малює прямокутник зі сторонами 100 та 40.</p>
+
+<h3>Приклад: сума двох чисел</h3>
+<pre><code>a = int(input('Введи перше число: '))
+b = int(input('Введи друге число: '))
+S = a + b
+print('Сума двох чисел:', S)</code></pre>
+<p>Спробуй сам (кожен крок виконується відразу після попереднього):</p>
+<div class="row" style="justify-content:flex-start">a = <input id="a" type="number" value="5" style="width:80px"> b = <input id="b" type="number" value="10" style="width:80px"><button onclick="sum()">Виконати</button></div>
+<pre id="sumout"><code>Натисни «Виконати»</code></pre>
+
+<h3>Розгорнутий приклад</h3>
+<pre><code><span class="cm"># Крок 1: отримання даних від користувача</span>
+name = input("Введіть своє ім'я: ")
+<span class="cm"># Крок 2: виведення привітання</span>
+print("Привіт, " + name + "!")
+<span class="cm"># Крок 3: обчислення суми чисел</span>
+num1 = 5
+num2 = 10
+summ = num1 + num2
+<span class="cm"># Крок 4: виведення результату</span>
+print("Сума чисел 5 і 10 дорівнює:", summ)</code></pre>
+<div class="note">Лінійні алгоритми прості для розуміння й є важливою частиною будь-якої програми. Для складніших завдань їх поєднують з умовними виразами та циклами.</div>
+</section>
+
+<section id="s2"><h2>2. Графіка в Python і модуль Turtle</h2>
+<p>Графіку в Python можна створювати за допомогою різних бібліотек. Одна з них — <b>Turtle</b>, чудовий інструмент для знайомства з програмуванням та малюванням: з її допомогою можна створювати малюнки та анімації.</p>
+<div class="row">
+<svg viewBox="0 0 120 120" width="150"><rect width="120" height="120" fill="#c5c0e8" rx="6"/><rect y="85" width="120" height="35" fill="#7cc443"/><rect x="25" y="55" width="55" height="45" fill="#fff" stroke="#222"/><polygon points="18,55 52,25 88,55" fill="#e8212b"/><rect x="38" y="70" width="14" height="30" fill="#c8622a"/><circle cx="92" cy="62" r="14" fill="#4caf50" stroke="#222"/><rect x="89" y="74" width="6" height="26" fill="#c8622a"/></svg>
+<svg viewBox="-60 -60 120 120" width="150" aria-label="Спіраль"><g fill="none" stroke-width="1.5" id="spir"></g></svg>
+<svg viewBox="-60 -60 120 120" width="150" aria-label="Квітка"><g fill="none" stroke="currentColor" stroke-width=".8" id="flower"></g></svg></div>
+<h3>Можливості Turtle</h3>
+<div class="tbl"><table><tr><th>№</th><th>Можливість</th><th>Опис</th></tr>
+<tr><td>1</td><td>Створення вікна</td><td>вікно, у якому відображається рух Черепашки</td></tr>
+<tr><td>2</td><td>Керування рухом</td><td>уперед, назад, повороти тощо</td></tr>
+<tr><td>3</td><td>Малювання ліній і фігур</td><td>лінії, криві, круги, трикутники, інші фігури</td></tr>
+<tr><td>4</td><td>Зміна кольорів і стилів</td><td>колір ліній, заливки, розмір пензля</td></tr>
+<tr><td>5</td><td>Цикли й умовні вирази</td><td>для складних малюнків та анімацій</td></tr>
+<tr><td>6</td><td>Збереження малюнків</td><td>запис у файл для подальшого використання</td></tr></table></div>
+<h3>Початок роботи</h3>
+<p>Спочатку модуль потрібно імпортувати. Є два способи:</p>
+<pre><code>import turtle                 <span class="cm"># перед функцією пишемо turtle.</span>
+window = turtle.Screen()
+
+from turtle import *          <span class="cm"># імпортуємо всі функції одразу</span>
+window = Screen()</code></pre>
+</section>
+
+<section id="s3"><h2>3. Властивості вікна</h2>
+<p>Щоб створити вікно для малювання, використовують функцію <code>Screen()</code>.</p>
+<pre><code>window = Screen()</code></pre>
+<div class="note"><b>Увага!</b> Імена функцій <code>Screen()</code> і <code>Turtle()</code> починаються з великої літери.</div>
+<div class="tbl"><table><tr><th>Функція</th><th>Опис</th></tr>
+<tr><td><code>setup(width,height)</code></td><td>розмір вікна: ширина і висота</td></tr>
+<tr><td><code>bgcolor("color")</code></td><td>змінює колір фону вікна</td></tr>
+<tr><td><code>title("Заголовок")</code></td><td>встановлює заголовок вікна</td></tr>
+<tr><td><code>clear()</code></td><td>очищає вікно від малюнків</td></tr>
+<tr><td><code>reset()</code></td><td>очищає вікно й повертає Черепашку в центр</td></tr>
+<tr><td><code>home()</code></td><td>повертає Черепашку в початкове положення</td></tr>
+<tr><td><code>bye()</code></td><td>закриває вікно</td></tr></table></div>
+<p>Загальний вигляд: <code>назва_об’єкта.властивість(значення)</code>. Змінюй параметри й дивись на результат:</p>
+<pre><code>from turtle import *
+window = Screen()
+window.setup(<span id="cw">600</span>, <span id="ch">400</span>)
+window.bgcolor('<span id="cc">yellow</span>')
+window.title('<span id="ct">Моє перше графічне вікно</span>')</code></pre>
+<div class="row" style="justify-content:flex-start">
+<select id="col" onchange="win()"><option value="yellow">yellow</option><option value="blue">blue</option><option value="lightgreen">lightgreen</option><option value="pink">pink</option><option value="white">white</option></select>
+<input id="tt" value="Моє перше графічне вікно" oninput="win()">
+<input id="ww" type="range" min="300" max="620" value="600" oninput="win()"></div>
+<div class="win" id="w"><div class="tb"><span id="wt">Моє перше графічне вікно</span><span>– □ ✕</span></div><div class="bd" id="wb" style="background:yellow">600 × 400</div></div>
+</section>
+
+<section id="s4"><h2>4. Черепашка та координати</h2>
+<p>Щоб створити Черепашку (графічний об’єкт), яка рухається й малює, використовують функцію <code>Turtle()</code>:</p>
+<pre><code>t = Turtle()</code></pre>
+<div class="def"><b>Черепашка</b> — це абстракція, віртуальний виконавець. Вона рухається вгору, вниз, вліво та вправо й залишає за собою слід. За замовчуванням це чорна стрілочка в центрі вікна, що показує напрям.</div>
+<p>Положення визначають координати на координатній площині. Центр вікна й початок руху — точка <b>(0; 0)</b>.</p>
+<div class="row"><svg viewBox="-100 -100 200 200" width="320" aria-label="Координатна площина" style="background:#fff;border:1px solid var(--bd);border-radius:8px">
+<g stroke="#bbb" stroke-width=".5"><path d="M-100 0H100M0 -100V100"/></g>
+<text x="90" y="-4" font-size="9" fill="#444">x</text><text x="4" y="-90" font-size="9" fill="#444">y</text>
+<path d="M0 0H50V-70" stroke="#e53935" stroke-width="1.5" stroke-dasharray="4 3" fill="none" style="animation:dr 3s linear infinite;stroke-dasharray:4 3"/>
+<path d="M0 0H-70V-20" stroke="#1e88e5" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+<circle cx="0" cy="0" r="3" fill="#222"/><circle cx="50" cy="-70" r="3.5" fill="#e53935"><animate attributeName="r" values="3;6;3" dur="1.5s" repeatCount="indefinite"/></circle><circle cx="-70" cy="-20" r="3.5" fill="#1e88e5"><animate attributeName="r" values="3;6;3" dur="1.5s" repeatCount="indefinite"/></circle>
+<g font-size="9" fill="#222"><text x="4" y="12">(0;0)</text><text x="54" y="-72">(50;70)</text><text x="-100" y="-26">(-70;20)</text></g></svg>
+<p style="flex:1;min-width:220px">Якщо Черепашку перемістити вправо на 50 одиниць і вгору на 70 — вона зупиниться в точці <b>(50; 70)</b>. Якщо на 70 вліво і на 20 вгору — у точці <b>(−70; 20)</b>.</p></div>
+</section>
+
+<section id="s5"><h2>5. Властивості Черепашки: рух</h2>
+<div class="tbl"><table><tr><th>Функція</th><th>Опис</th></tr>
+<tr><td><code>forward(n)</code></td><td>вперед на n кроків</td></tr>
+<tr><td><code>left(g)</code></td><td>поворот ліворуч (проти годинникової стрілки) на g градусів</td></tr>
+<tr><td><code>right(g)</code></td><td>поворот праворуч (за годинниковою стрілкою) на g градусів</td></tr>
+<tr><td><code>seth(grad)</code></td><td>напрямок у градусах: 0 — вправо, 90 — вгору, 180 — вліво, 270 — вниз</td></tr>
+<tr><td><code>goto(x, y)</code></td><td>переміщує Черепашку в точку (x, y)</td></tr>
+<tr><td><code>circle(r)</code></td><td>коло з радіусом r</td></tr>
+<tr><td><code>circle(r, g)</code></td><td>дуга кола з радіусом r та градусною мірою g</td></tr>
+<tr><td><code>circle(r, g, k)</code></td><td>коло/дуга, поділені на k сегментів: <code>circle(100, 360, 6)</code> — шестикутник</td></tr>
+<tr><td><code>dot(d)</code></td><td>точка з діаметром d</td></tr>
+<tr><td><code>down()</code> / <code>up()</code></td><td>опустити / підняти перо (малювати / не залишати слід)</td></tr>
+<tr><td><code>speed(n)</code></td><td>швидкість від 1 до 10; 0 — миттєве малювання</td></tr></table></div>
+<h3>Приклад 1: прямокутник 100 × 40</h3>
+<pre><code>from turtle import *
+t = Turtle()
+t.forward(100)
+t.left(90)
+t.forward(40)
+t.left(90)
+t.forward(100)
+t.left(90)
+t.forward(40)</code></pre>
+<h3>Приклад 2: піднімаємо перо</h3>
+<pre><code>t.up()
+t.goto(-50, 20)
+t.down()
+t.circle(25)</code></pre>
+<div class="note"><code>Turtle()</code> можна викликати багато разів: <code>t1 = Turtle()</code>, <code>t2 = Turtle()</code> — кілька Черепашок малюють незалежно одна від одної або разом.</div>
+</section>
+
+<section id="s6"><h2>6. Інтерактивна Черепашка</h2>
+<p>Напиши команди (по одній у рядку) і натисни «Малювати». Підтримуються: <code>forward, back, left, right, goto, up, down, circle, seth, home, dot</code>.</p>
+<textarea id="code" spellcheck="false">t.forward(100)
+t.left(90)
+t.forward(40)
+t.left(90)
+t.forward(100)
+t.left(90)
+t.forward(40)
+t.up()
+t.goto(-120, 60)
+t.down()
+t.circle(25)</textarea>
+<div>
+<button onclick="runT()">▶ Малювати</button><button class="alt" onclick="clr()">Очистити</button>
+<button class="alt" onclick="pre(0)">Прямокутник</button><button class="alt" onclick="pre(1)">Шестикутник</button><button class="alt" onclick="pre(2)">Квадратна спіраль</button><button class="alt" onclick="pre(3)">Сходинки (goto)</button></div>
+<canvas id="cv" width="600" height="360"></canvas>
+<p class="fb2" id="err"></p>
+</section>
+
+<section id="s7"><h2>7. Перевір себе</h2>
+<div id="quiz"></div>
+<button onclick="check()">Перевірити відповіді</button><button class="alt" onclick="build()">Спробувати ще раз</button>
+<div id="res"></div></section>
+</main>
+<footer>Тема 19 · Лінійний алгоритм. Черепашача графіка · Інформатика</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+/* flowchart */
+function runFlow(){const b=[...document.querySelectorAll('#flow .fb')];b.forEach(x=>x.classList.remove('on'));
+b.forEach((x,i)=>setTimeout(()=>{b.forEach(y=>y.classList.remove('on'));x.classList.add('on')},i*700));}
+function sum(){const a=+$('a').value,b=+$('b').value;$('sumout').innerHTML='<code>Введи перше число: '+a+'\nВведи друге число: '+b+'\nСума двох чисел: '+(a+b)+'</code>'}
+/* decorative svg */
+(function(){let s='',f='';for(let i=0;i<70;i++){const a=i*0.28,r=i*0.8;s+=`<circle cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" r="${(1+i/30).toFixed(1)}" fill="hsl(${i*5},85%,55%)"/>`}
+$('spir').innerHTML=s;for(let i=0;i<12;i++)f+=`<ellipse cx="0" cy="-26" rx="10" ry="26" transform="rotate(${i*30})"/>`;$('flower').innerHTML=f;
+const sp=$('spir');sp.style.transformOrigin='0 0';sp.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:12000,iterations:Infinity})})();
+/* window demo */
+function win(){const c=$('col').value,t=$('tt').value,w=+$('ww').value;$('wb').style.background=c;$('wt').textContent=t;$('w').style.width=(w/620*100)+'%';$('wb').textContent=w+' × 400';
+$('cc').textContent=c;$('ct').textContent=t;$('cw').textContent=w}
+/* turtle sandbox */
+const cv=$('cv'),cx=cv.getContext('2d');let segs=[],tx=0,ty=0,hd=0,pen=true,timer=null,dots=[];
+const P=[`t.forward(100)\nt.left(90)\nt.forward(40)\nt.left(90)\nt.forward(100)\nt.left(90)\nt.forward(40)`,`t.circle(100, 360, 6)`,
+Array.from({length:12},(_,i)=>`t.forward(${10+i*12})\nt.left(90)`).join('\n'),
+`t.goto(200, 0)\nt.goto(200, 40)\nt.goto(160, 40)\nt.goto(160, 80)\nt.goto(120, 80)\nt.goto(120, 120)\nt.goto(80, 120)\nt.goto(80, 80)\nt.goto(40, 80)\nt.goto(40, 40)\nt.goto(0, 40)\nt.goto(0, 0)`];
+function pre(i){$('code').value=P[i];runT()}
+function X(x){return 300+x}function Y(y){return 180-y}
+function draw(){cx.clearRect(0,0,600,360);cx.strokeStyle='#222';cx.lineWidth=2;cx.beginPath();segs.forEach(s=>{cx.moveTo(X(s[0]),Y(s[1]));cx.lineTo(X(s[2]),Y(s[3]))});cx.stroke();
+cx.fillStyle='#222';dots.forEach(d=>{cx.beginPath();cx.arc(X(d[0]),Y(d[1]),d[2]/2,0,7);cx.fill()});
+cx.save();cx.translate(X(tx),Y(ty));cx.rotate(-hd*Math.PI/180);cx.fillStyle='#1e9e6a';cx.beginPath();cx.moveTo(12,0);cx.lineTo(-8,7);cx.lineTo(-8,-7);cx.fill();cx.restore()}
+function clr(){clearInterval(timer);segs=[];dots=[];tx=ty=hd=0;pen=true;$('err').textContent='';draw()}
+function runT(){clr();const q=[];let ok=true;const R=Math.PI/180;
+const mv=(d)=>{const n=Math.max(1,Math.ceil(Math.abs(d)/4));for(let i=0;i<n;i++)q.push(['f',d/n])};
+const fa=[];
+$('code').value.split('\n').forEach((ln,i)=>{ln=ln.trim();if(!ln||ln[0]=='#'||/^(from|import|t\d?\s*=)/.test(ln))return;
+const m=ln.match(/^(?:t\d?\.)?(\w+)\(([^)]*)\)$/);if(!m){fa.push('Рядок '+(i+1)+': не розумію «'+ln+'»');return}
+const a=m[2].split(',').map(s=>parseFloat(s)).filter(v=>!isNaN(v)),n=m[1];
+if(n=='forward'||n=='fd')mv(a[0]);else if(n=='back'||n=='backward')mv(-a[0]);
+else if(n=='left'||n=='lt')q.push(['t',a[0]]);else if(n=='right'||n=='rt')q.push(['t',-a[0]]);
+else if(n=='seth')q.push(['h',a[0]]);else if(n=='up')q.push(['p',0]);else if(n=='down')q.push(['p',1]);
+else if(n=='goto'){q.push(['g',a[0],a[1]])}else if(n=='home')q.push(['g',0,0],['h',0]);
+else if(n=='dot')q.push(['d',a[0]||10]);else if(n=='circle'){const r=a[0],g=a[1]??360,k=a[2]||60,st=2*r*Math.sin(Math.abs(g/k)*R/2);const ang=g/k;
+for(let j=0;j<k;j++){q.push(['t',ang/2]);mv(Math.sign(r)*st);q.push(['t',ang/2])}}
+else if(n=='speed'||n=='title'||n=='bgcolor'||n=='setup'){}else fa.push('Рядок '+(i+1)+': невідома функція '+n)});
+$('err').textContent=fa.join(' · ');
+timer=setInterval(()=>{for(let k=0;k<4;k++){const c=q.shift();if(!c){clearInterval(timer);break}
+if(c[0]=='f'){const nx=tx+c[1]*Math.cos(hd*R),ny=ty+c[1]*Math.sin(hd*R);if(pen)segs.push([tx,ty,nx,ny]);tx=nx;ty=ny}
+else if(c[0]=='t')hd+=c[1];else if(c[0]=='h')hd=c[1];else if(c[0]=='p')pen=!!c[1];
+else if(c[0]=='g'){if(pen)segs.push([tx,ty,c[1],c[2]]);tx=c[1];ty=c[2]}else if(c[0]=='d')dots.push([tx,ty,c[1]])}draw()},12)}
+clr();
+/* quiz */
+const Q=[
+["Що таке лінійний алгоритм?",["Алгоритм, у якому дії повторюються в циклі","Алгоритм, у якому всі дії виконуються послідовно одна за одною","Алгоритм з умовним вибором дій","Алгоритм без команд"],1],
+["Яка команда створює вікно для малювання?",["window = screen()","window = Screen()","window = Window()","window = Turtle()"],1],
+["Яка функція змінює колір фону вікна?",["title()","setup()","bgcolor()","clear()"],2],
+["Яка точка є початковим положенням Черепашки?",["(1; 1)","(0; 100)","(100; 0)","(0; 0)"],3],
+["Що робить t.left(90)?",["Переміщує Черепашку на 90 кроків","Повертає Черепашку вліво на 90 градусів","Повертає Черепашку вправо на 90 градусів","Закриває вікно"],1],
+["Яка функція піднімає перо, щоб Черепашка не залишала сліду?",["down()","home()","up()","dot()"],2],
+["Який напрямок задає seth(90)?",["Вправо","Вгору","Вліво","Вниз"],1],
+["Що намалює t.circle(100, 360, 6)?",["Півколо","Трикутник","Шестикутник","Точку"],2],
+["Як перемістити Черепашку в точку (50; 70) з лінією?",["t.goto(50, 70)","t.forward(50, 70)","t.dot(50, 70)","t.seth(50, 70)"],0],
+["Як правильно імпортувати всі функції Turtle без префікса модуля?",["import turtle","from turtle import *","import * turtle","using turtle"],1]];
+function build(){$('res').textContent='';$('quiz').innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')+`<div class="fb2" id="f${i}"></div></div>`).join('')}
+function check(){let s=0,all=true;Q.forEach((q,i)=>{const v=document.querySelector(`input[name=q${i}]:checked`);const L=document.querySelectorAll(`input[name=q${i}]`);L.forEach(l=>l.parentElement.classList.remove('ok','bad'));
+if(!v){all=false;$('f'+i).textContent='Відповідь не обрано';return}
+L[q[2]].parentElement.classList.add('ok');if(+v.value==q[2]){s++;$('f'+i).textContent='✅ Правильно!'}else{v.parentElement.classList.add('bad');$('f'+i).textContent='❌ Правильна відповідь: '+q[1][q[2]]}});
+const p=s/Q.length;$('res').textContent=`Результат: ${s} з ${Q.length}. `+(p>=.9?'Відмінно! 🏆':p>=.7?'Добре! 👍':p>=.5?'Непогано, повтори матеріал.':'Варто перечитати тему 📖')+(all?'':' (є незаповнені питання)')}
+build();
+</script>
+</body>
+</html>
